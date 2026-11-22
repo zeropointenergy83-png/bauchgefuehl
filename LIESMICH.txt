@@ -1,0 +1,23 @@
+Bauchgefühl – Installation über GitHub Pages
+=============================================
+
+Diese 5 Dateien gehören zur App:
+  index.html, sw.js, manifest.webmanifest, icon-192.png, icon-512.png
+
+1. Kostenloses Konto auf https://github.com anlegen (falls noch nicht vorhanden).
+2. Oben rechts auf „+“ → „New repository“.
+   Name: bauchgefuehl · Sichtbarkeit: Public · „Create repository“.
+   (Öffentlich ist nur der Programmcode – deine Einträge liegen nie bei GitHub.)
+3. Im neuen Repository auf „uploading an existing file“ klicken,
+   die 5 Dateien (entpackt, nicht die ZIP!) hineinziehen → „Commit changes“.
+4. „Settings“ → links „Pages“ → bei „Branch“ „main“ und „/ (root)“ wählen → „Save“.
+5. 1–2 Minuten warten. Die Adresse lautet dann:
+   https://DEIN-GITHUB-NAME.github.io/bauchgefuehl/
+6. Diese Adresse auf dem Pixel in Chrome öffnen → Menü ⋮ → „App installieren“
+   (oder „Zum Startbildschirm hinzufügen“).
+
+Sicherung: Einstellungen → „Sicherung teilen“ → OneDrive wählen.
+Wiederherstellen: Einstellungen → „Sicherungsdatei wählen“ → in der Dateiauswahl OneDrive öffnen.
+
+Updates: Neue Version von index.html im Repository hochladen („Add file“ → „Upload files“).
+Deine Daten bleiben dabei erhalten, solange die Adresse gleich bleibt.
