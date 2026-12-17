@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#3d2350">
 <title>Bauchgefühl</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('bg_theme')==='dark'?'dark':'light'}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -19,7 +20,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f6f4f8,#131016);--card:light-dark(#fff,#1d1922);--ink:light-dark(#1d1a22,#f1edf4);
 --mute:light-dark(#6b6475,#a79fb0);--line:light-dark(#e6e1ea,#2f2937);--soft:light-dark(#f0ecf3,#26212c);
---plum:#3d2350;--plum2:light-dark(#4b2a5e,#c9a4dc);--meal:#f2583e;--ok:light-dark(#1b8f61,#3cc58c);--mid:light-dark(#c98507,#f0b43c);--bad:light-dark(#cc3b33,#f26b62)}
+--plum:#3d2350;--plum2:light-dark(#4b2a5e,#c9a4dc);--meal:#f2583e;--ok:light-dark(#1b8f61,#3cc58c);--mid:light-dark(#e0ad00,#f5c518);--bad:light-dark(#cc3b33,#f26b62)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -47,17 +48,17 @@ main{max-width:720px;margin:0 auto;padding:16px max(4vw,12px)}
 .day.sel{background:var(--plum);color:#fff}.day.sel.today b{color:#ffb3a5}
 .day:not(.sel):hover{background:var(--soft)}
 .dots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:36px}
-.dot{width:7px;height:7px;border-radius:50%}
-.dot.m{background:var(--meal)}.dot.ok{background:var(--ok)}.dot.mid{background:var(--mid)}.dot.bad{background:var(--bad)}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot{box-sizing:border-box}.dot.m,.legend i.m{background:#fff;border:1.5px solid light-dark(#1d1a22,#fff)}.dot.ok{background:var(--ok)}.dot.mid{background:var(--mid)}.dot.bad{background:var(--bad)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--mute)}
-.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px;box-sizing:border-box}
 .dayhead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 4px 10px}
 .dayhead h2{font-size:22px}
 .link{border:0;background:none;color:var(--plum2);font-weight:600;padding:10px 4px;min-height:44px}
 .ent{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;padding:12px 4px;border-top:1px solid var(--line);cursor:pointer;text-align:left;width:100%;background:none;border-left:0;border-right:0;border-bottom:0}
 .ent:first-child{border-top:0}
 .ent .t{font-family:Outfit,system-ui,sans-serif;font-size:20px;font-weight:600;white-space:nowrap}
-.ent h3{font-size:17px;font-weight:600;font-family:Figtree}
+.ent h3{font-size:17px;font-weight:600;font-family:Figtree,system-ui,sans-serif}
 .ent .k{font-size:13px;color:var(--mute);display:block}
 .ent .row{display:flex;gap:10px;align-items:flex-start}
 .ent img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
@@ -66,7 +67,7 @@ main{max-width:720px;margin:0 auto;padding:16px max(4vw,12px)}
 .chip.f{background:light-dark(#fde3dd,#43231d);color:light-dark(#9a2a17,#ffb3a5)}
 .chip button{border:0;background:none;padding:0 0 0 4px;font-size:16px;line-height:1;color:inherit;min-width:24px;min-height:24px}
 .q{display:inline-block;padding:3px 10px;border-radius:99px;color:#fff;font-size:13px;font-weight:600}
-.q.ok{background:var(--ok)}.q.mid{background:var(--mid)}.q.bad{background:var(--bad)}
+.q.ok{background:var(--ok)}.q.mid{background:var(--mid);color:#1d1a22}.q.bad{background:var(--bad)}
 .empty{color:var(--mute);padding:18px 4px;font-size:15px}
 .fab{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;padding:10px 12px;background:linear-gradient(transparent,var(--bg) 35%)}
 .btn{min-height:48px;padding:0 20px;border-radius:14px;border:0;font-weight:600;font-size:16px}
@@ -135,6 +136,13 @@ textarea{min-height:80px;resize:vertical}
 .ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
 input[type=range]{width:100%;height:44px;accent-color:var(--plum2);margin:0}
 details summary{cursor:pointer;min-height:32px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.seg button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 16px;min-height:42px;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.chip.c{background:light-dark(#efe4d2,#3a3022);color:light-dark(#6b4a12,#f0d9a8)}
+.srch{width:100%;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font-size:17px}
+.dgrp{font-size:14px;font-weight:600;color:var(--mute);margin:16px 4px 2px}
+.sstat{font-size:15px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--soft)}
 </style>
 </head>
 <body>
@@ -151,7 +159,7 @@ details summary{cursor:pointer;min-height:32px}
     </div>
     <div class="wd"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
     <div id="grid" class="grid"></div>
-    <div class="legend"><span><i style="background:var(--meal)"></i>Mahlzeit</span><span><i style="background:var(--ok)"></i>wie gewünscht</span><span><i style="background:var(--mid)"></i>aufwendig</span><span><i style="background:var(--bad)"></i>sehr beschwerlich</span></div>
+    <div class="legend"><span><i class="m"></i>Mahlzeit</span><span><i style="background:var(--ok)"></i>unproblematisch</span><span><i style="background:var(--mid)"></i>aufwendig</span><span><i style="background:var(--bad)"></i>sehr beschwerlich</span></div>
   </div>
   <div class="dayhead"><h2 id="dtitle"></h2><button class="link" data-act="today">Heute</button></div>
   <div class="card" id="daylist"></div>
@@ -171,7 +179,21 @@ details summary{cursor:pointer;min-height:32px}
   </div>
   <div class="card" id="ana" style="margin-top:14px"></div>
 </section>
+<section id="v-suche" hidden>
+  <div class="card">
+    <label class="f" for="q" style="margin-top:0">Suche nach Gericht, Zutat, Besonderheit oder Notiz</label>
+    <input type="search" id="q" class="srch" placeholder="z. B. Laktose, Pizza, cremig" autocomplete="off" enterkeyhint="search">
+    <div class="seg" style="margin:12px 0 0" id="qkind"><button data-act="qk" data-k="all" aria-pressed="true">Alle</button><button data-act="qk" data-k="meal" aria-pressed="false">Mahlzeiten</button><button data-act="qk" data-k="stool" aria-pressed="false">Klogänge</button></div>
+    <div id="qstat"></div>
+  </div>
+  <div id="qres"></div>
+</section>
 <section id="v-einstellungen" hidden>
+  <div class="card">
+    <h2 style="font-size:22px">Darstellung</h2>
+    <div class="seg" style="margin:12px 0 0"><button data-act="theme" data-t="light" id="th-light">Hell</button><button data-act="theme" data-t="dark" id="th-dark">Dunkel</button></div>
+  </div>
+  <div style="height:14px"></div>
   <div class="card">
     <h2 style="font-size:22px">Datensicherung</h2>
     <p class="hint" id="storeinfo"></p>
@@ -203,6 +225,7 @@ details summary{cursor:pointer;min-height:32px}
 <nav class="tabs">
   <a href="#kalender" data-v="kalender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</a>
   <a href="#auswertung" data-v="auswertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Auswertung</a>
+  <a href="#suche" data-v="suche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Suche</a>
   <a href="#einstellungen" data-v="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Einstellungen</a>
 </nav>
 <div id="sheet" class="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
@@ -220,10 +243,10 @@ const low=s=>norm(s).toLowerCase();
 const uid=()=>'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 const WDL=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-const Q={1:{l:'Wie gewünscht',c:'ok'},2:{l:'Aufwendig',c:'mid'},3:{l:'Sehr beschwerlich',c:'bad'}};
+const Q={1:{l:'Unproblematisch',c:'ok'},2:{l:'Aufwendig',c:'mid'},3:{l:'Sehr beschwerlich',c:'bad'}};
 const DEFAULT_FLAGS=['Laktose','Gluten','Fruktose','Histamin','Sorbit / Zuckeraustausch','Zwiebel / Knoblauch','Hülsenfrüchte','Scharf','Fettig','Kaffee','Alkohol','Kohlensäure'];
 const now=new Date();
-const S={entries:[],settings:{flags:DEFAULT_FLAGS.slice(),from:6,to:48,minN:3},month:{y:now.getFullYear(),m:now.getMonth()},sel:dkey(Date.now()),mode:'loading',lastBackup:0,persist:null};
+const S={entries:[],settings:{flags:DEFAULT_FLAGS.slice(),from:6,to:48,minN:3,out:'bad'},month:{y:now.getFullYear(),m:now.getMonth()},sel:dkey(Date.now()),mode:'loading',lastBackup:0,persist:null};
 const URLS=new Map();
 let idb=null;
 
@@ -313,7 +336,7 @@ function render(){
   const due=S.entries.length>=5&&(days===null||days>=7);
   $('#remind').hidden=!due;
   if(due)$('#remindtxt').textContent=days===null?'Du hast noch keine Sicherung gemacht.':'Letzte Sicherung vor '+days+' Tagen.';
-  renderCal();renderDay();renderAna();renderSettings();renderLists();
+  renderCal();renderDay();renderAna();renderSettings();renderLists();if(!$('#v-suche').hidden)renderSearch();
 }
 function byDay(){const m={};for(const e of S.entries){const k=dkey(e.ts);(m[k]||(m[k]={meals:0,stools:[]}));if(e.kind==='meal')m[k].meals++;else m[k].stools.push(e.quality)}return m}
 function renderCal(){
@@ -334,16 +357,42 @@ function renderDay(){
   if(S.mode==='loading'){$('#daylist').innerHTML='<p class="empty">Lade Einträge …</p>';return}
   const list=S.entries.filter(e=>dkey(e.ts)===S.sel).sort((a,b)=>a.ts-b.ts);
   if(!list.length){$('#daylist').innerHTML='<p class="empty">Noch nichts eingetragen. Leg unten eine Mahlzeit oder einen Klogang an.</p>';return}
-  $('#daylist').innerHTML=list.map(e=>{
-    if(e.kind==='meal'){
-      const ing=(e.ingredients||[]).map(i=>'<span class="chip">'+esc(i)+'</span>').join('');
-      const fl=(e.flags||[]).map(f=>'<span class="chip f">'+esc(f)+'</span>').join('');
-      const src=photoSrc(e.photo),ph=src?'<img src="'+esc(src)+'" alt="">':'';
-      return '<button class="ent" data-act="edit" data-id="'+esc(e.id)+'"><span class="t">'+hm(e.ts)+'</span><span><span class="k">Mahlzeit</span><span class="row">'+ph+'<span><h3>'+esc(e.name||((e.ingredients||[]).slice(0,3).join(', '))||'Mahlzeit')+'</h3>'+(ing||fl?'<span class="chips">'+fl+ing+'</span>':'')+(e.note?'<span class="k" style="margin-top:4px">'+esc(e.note)+'</span>':'')+'</span></span></span></button>';
-    }
-    const q=Q[e.quality]||Q[1];
-    return '<button class="ent" data-act="edit" data-id="'+esc(e.id)+'"><span class="t">'+hm(e.ts)+'</span><span><span class="k">Klogang · '+(+e.duration||0)+' Min.</span><span class="q '+q.c+'">'+q.l+'</span>'+(e.note?'<span class="k" style="margin-top:4px">'+esc(e.note)+'</span>':'')+'</span></button>';
-  }).join('');
+  $('#daylist').innerHTML=list.map(entHTML).join('');
+}
+function entHTML(e){
+  if(e.kind==='meal'){
+    const ing=(e.ingredients||[]).map(i=>'<span class="chip">'+esc(i)+'</span>').join('');
+    const fl=(e.flags||[]).map(f=>'<span class="chip f">'+esc(f)+'</span>').join('');
+    const src=photoSrc(e.photo),ph=src?'<img src="'+esc(src)+'" alt="">':'';
+    return '<button class="ent" data-act="edit" data-id="'+esc(e.id)+'"><span class="t">'+hm(e.ts)+'</span><span><span class="k">Mahlzeit</span><span class="row">'+ph+'<span><h3>'+esc(e.name||((e.ingredients||[]).slice(0,3).join(', '))||'Mahlzeit')+'</h3>'+(ing||fl?'<span class="chips">'+fl+ing+'</span>':'')+(e.note?'<span class="k" style="margin-top:4px">'+esc(e.note)+'</span>':'')+'</span></span></span></button>';
+  }
+  const q=Q[e.quality]||Q[1];
+  return '<button class="ent" data-act="edit" data-id="'+esc(e.id)+'"><span class="t">'+hm(e.ts)+'</span><span><span class="k">Klogang · '+(+e.duration||0)+' Min.</span><span class="chips" style="margin-top:2px"><span class="q '+q.c+'">'+q.l+'</span>'+(e.creamy?'<span class="chip c">cremig</span>':'')+'</span>'+(e.note?'<span class="k" style="margin-top:4px">'+esc(e.note)+'</span>':'')+'</span></button>';
+}
+/* ---------- Suche ---------- */
+let QK='all';
+function hay(e){
+  if(e.kind==='meal')return low(['mahlzeit',e.name,...(e.ingredients||[]),...(e.flags||[]),e.note].join(' '));
+  return low(['klogang',(Q[e.quality]||Q[1]).l,e.creamy?'cremig':'',e.note].join(' '));
+}
+function renderSearch(){
+  const terms=low($('#q').value).split(' ').filter(Boolean);
+  document.querySelectorAll('#qkind button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===QK)));
+  if(!terms.length){$('#qstat').innerHTML='';$('#qres').innerHTML='<p class="empty">Gib einen Suchbegriff ein. Gesucht wird in Gerichten, Zutaten, Besonderheiten, Notizen und bei Klogängen auch nach „cremig“ oder der Bewertung.</p>';return}
+  const hits=S.entries.filter(e=>(QK==='all'||e.kind===QK)&&terms.every(t=>hay(e).includes(t))).sort((a,b)=>b.ts-a.ts);
+  const hm2=hits.filter(e=>e.kind==='meal'),hs=hits.filter(e=>e.kind==='stool');
+  let st='<p class="sstat"><b>'+hits.length+'</b> Treffer'+(hits.length?': '+hm2.length+' Mahlzeiten, '+hs.length+' Klogänge':'')+'</p>';
+  if(hm2.length){
+    const H=3600e3,{from,to}=S.settings;let n=0,b=0,c=0;
+    for(const s0 of S.entries)if(s0.kind==='stool'&&hm2.some(m=>m.ts>=s0.ts-to*H&&m.ts<=s0.ts-from*H)){n++;if(s0.quality>=2)b++;if(s0.creamy)c++}
+    if(n)st+='<p class="hint">Danach (im eingestellten Zeitfenster) '+n+' Klogänge: '+b+' beschwerlich, '+c+' cremig.</p>';
+  }
+  $('#qstat').innerHTML=st;
+  let h='',last='';
+  for(const e of hits.slice(0,300)){const k=dkey(e.ts);if(k!==last){if(last)h+='</div>';const d=new Date(e.ts);h+='<p class="dgrp">'+WDL[d.getDay()]+', '+d.getDate()+'. '+MONTHS[d.getMonth()]+' '+d.getFullYear()+'</p><div class="card">';last=k}h+=entHTML(e)}
+  if(last)h+='</div>';
+  if(hits.length>300)h+='<p class="hint">Es werden die neuesten 300 Treffer angezeigt.</p>';
+  $('#qres').innerHTML=h;
 }
 function renderLists(){
   const dishes=new Map(),ings=new Map();
@@ -353,6 +402,7 @@ function renderLists(){
 }
 function renderSettings(){
   $('#flaglist').innerHTML=S.settings.flags.map((f,i)=>'<span class="chip f">'+esc(f)+'<button data-act="flag-del" data-i="'+i+'" aria-label="'+esc(f)+' entfernen">×</button></span>').join('')||'<span class="hint">Keine Besonderheiten festgelegt.</span>';
+  const th=document.documentElement.dataset.theme==='dark'?'dark':'light';$('#th-light').setAttribute('aria-pressed',String(th==='light'));$('#th-dark').setAttribute('aria-pressed',String(th==='dark'));
   if(document.activeElement!==$('#minN'))$('#minN').value=S.settings.minN;
   $('#storeinfo').textContent='Alle Einträge und Fotos liegen nur auf diesem Gerät, in der Datenbank dieses Browsers. Sie werden an keinen Server geschickt.'+(S.persist===true?' Der Speicher ist als dauerhaft markiert.':S.persist===false?' Tipp: Als App installiert schützt Chrome die Daten besser vor dem automatischen Aufräumen.':'');
   $('#lastbk').textContent=S.lastBackup?'Letzte Sicherung: '+new Date(S.lastBackup).toLocaleDateString('de-DE')+'.':'Noch keine Sicherung erstellt.';
@@ -377,11 +427,11 @@ function onSlide(ev){
 
 /* ---------- Auswertung ---------- */
 function analyze(){
-  const H=3600e3,{from,to}=S.settings;
+  const H=3600e3,{from,to}=S.settings,out=S.settings.out==='cremig'?'cremig':'bad';
   const meals=S.entries.filter(e=>e.kind==='meal'),stools=S.entries.filter(e=>e.kind==='stool');
   const label={},agg={},pairs={};let bad=0,dur=0;
   for(const s of stools){
-    const isBad=s.quality>=2;if(isBad)bad++;dur+=+s.duration||0;
+    const isBad=out==='cremig'?!!s.creamy:s.quality>=2;if(isBad)bad++;dur+=+s.duration||0;
     const lo=s.ts-to*H,hi=s.ts-from*H,toks=new Set();
     const add=(t,v)=>{if(!low(v))return;const k=t+':'+low(v);if(!label[k])label[k]={t,v:norm(v)};toks.add(k)};
     for(const m of meals)if(m.ts>=lo&&m.ts<=hi){(m.ingredients||[]).forEach(i=>add('i',i));(m.flags||[]).forEach(f=>add('f',f));if(m.name)add('d',m.name)}
@@ -392,16 +442,19 @@ function analyze(){
   return {meals,stools,label,agg,pairs,bad,dur};
 }
 const TYPE={i:'Zutat',f:'Besonderheit',d:'Gericht'};
-const col3=r=>r>=.66?'var(--bad)':r>=.4?'var(--mid)':'var(--ok)';
+const isCr=()=>S.settings.out==='cremig';
+const OUTW=()=>isCr()?'cremig':'beschwerlich';
+const col3=r=>isCr()?'var(--plum2)':r>=.66?'var(--bad)':r>=.4?'var(--mid)':'var(--ok)';
 const pct=x=>Math.round(x*100)+'\u00a0%';
 const dec=x=>(Math.round(x*10)/10).toString().replace('.',',');
 function row(name,tag,r,b,n,base,extra){
-  return '<div class="r"><div class="top2"><span class="nm">'+esc(name)+(tag?'<small>'+tag+'</small>':'')+'</span><span class="pc">'+pct(r)+'</span></div><div class="bar"><span style="width:'+Math.max(3,r*100)+'%;background:'+col3(r)+'"></span><em style="left:'+base*100+'%"></em></div><div class="meta">'+b+' von '+n+' Klogängen danach beschwerlich'+(extra||'')+'</div></div>';
+  return '<div class="r"><div class="top2"><span class="nm">'+esc(name)+(tag?'<small>'+tag+'</small>':'')+'</span><span class="pc">'+pct(r)+'</span></div><div class="bar"><span style="width:'+Math.max(3,r*100)+'%;background:'+col3(r)+'"></span><em style="left:'+base*100+'%"></em></div><div class="meta">'+b+' von '+n+' Klogängen danach '+OUTW()+(extra||'')+'</div></div>';
 }
 function renderAna(){
-  const A=analyze(),{minN}=S.settings,n=A.stools.length;
+  const A=analyze(),{minN}=S.settings,n=A.stools.length,cr=isCr(),W=OUTW();
+  const seg='<div class="seg"><button data-act="out" data-o="bad" aria-pressed="'+!cr+'">Beschwerlich</button><button data-act="out" data-o="cremig" aria-pressed="'+cr+'">Cremig</button></div>';
   if(n<3||A.meals.length<3){
-    $('#ana').innerHTML='<h2 style="font-size:24px">Noch zu wenig Daten</h2><p class="hint" style="font-size:16px">Bisher '+A.meals.length+' Mahlzeiten und '+n+' Klogänge. Aussagekräftig wird die Auswertung nach etwa zwei Wochen regelmäßiger Einträge. Je genauer die Zutaten, desto besser.</p><p class="fine">So funktioniert es: Für jeden Klogang schaut die App, was du im eingestellten Zeitfenster davor gegessen hast. Lebensmittel, nach denen Klogänge auffällig oft beschwerlich waren, landen oben auf der Liste.</p>';
+    $('#ana').innerHTML=seg+'<h2 style="font-size:24px">Noch zu wenig Daten</h2><p class="hint" style="font-size:16px">Bisher '+A.meals.length+' Mahlzeiten und '+n+' Klogänge. Aussagekräftig wird die Auswertung nach etwa zwei Wochen regelmäßiger Einträge. Je genauer die Zutaten, desto besser.</p><p class="fine">So funktioniert es: Für jeden Klogang schaut die App, was du im eingestellten Zeitfenster davor gegessen hast. Lebensmittel, nach denen Klogänge auffällig oft '+W+' waren, landen oben auf der Liste.</p>';
     return;
   }
   const base=A.bad/n;
@@ -410,14 +463,14 @@ function renderAna(){
   const sus=rows.filter(a=>a.b>=2&&a.r>=base+.1).sort((x,y)=>y.r-x.r||y.n-x.n).slice(0,12);
   const good=rows.filter(a=>a.r<=base*.5).sort((x,y)=>x.r-y.r||y.n-x.n).slice(0,8);
   const pr=Object.values(A.pairs).filter(p=>p.n>=minN&&p.b>=2).map(p=>({...p,r:p.b/p.n})).filter(p=>p.r>=.5&&p.r>=Math.max(rate[p.a]??0,rate[p.b2]??0)+.1).sort((x,y)=>y.r-x.r||y.n-x.n).slice(0,6);
-  let h='';
-  if(sus[0])h+='<p class="lead">Am auffälligsten bisher: <b>'+esc(sus[0].v)+'</b>. Danach waren '+pct(sus[0].r)+' der Klogänge beschwerlich, im Schnitt sonst '+pct(base)+'.</p>';
-  else h+='<p class="lead">Bisher sticht kein Lebensmittel heraus. Im Schnitt waren '+pct(base)+' der Klogänge beschwerlich.</p>';
-  h+='<div class="tiles"><div class="tile"><b>'+n+'</b><span>Klogänge</span></div><div class="tile"><b>'+pct(base)+'</b><span>beschwerlich</span></div><div class="tile"><b>'+dec(A.dur/n)+'</b><span>Min. im Schnitt</span></div></div>';
+  let h=seg;
+  if(sus[0])h+='<p class="lead">Am auffälligsten bisher: <b>'+esc(sus[0].v)+'</b>. Danach waren '+pct(sus[0].r)+' der Klogänge '+W+', im Schnitt sonst '+pct(base)+'.</p>';
+  else h+='<p class="lead">Bisher sticht kein Lebensmittel heraus. Im Schnitt waren '+pct(base)+' der Klogänge '+W+'.</p>';
+  h+='<div class="tiles"><div class="tile"><b>'+n+'</b><span>Klogänge</span></div><div class="tile"><b>'+pct(base)+'</b><span>'+W+'</span></div><div class="tile"><b>'+dec(A.dur/n)+'</b><span>Min. im Schnitt</span></div></div>';
   h+='<p class="hint">Der Strich in den Balken markiert deinen Durchschnitt. Bewertet wird ein Lebensmittel ab '+minN+' Klogängen.</p>';
-  h+='<div class="sec"><h3>Verdächtige Lebensmittel</h3>'+(sus.length?sus.map(a=>row(a.v,TYPE[a.t],a.r,a.b,a.n,base,a.vb?', davon '+a.vb+'× sehr beschwerlich':'')).join(''):'<p class="empty">Noch keine Auffälligkeiten.</p>')+'</div>';
-  if(pr.length)h+='<div class="sec"><h3>Auffällige Kombinationen</h3><p class="hint">Zusammen schlechter vertragen als jeweils einzeln.</p>'+pr.map(p=>row(A.label[p.a].v+' + '+A.label[p.b2].v,'',p.r,p.b,p.n,base)).join('')+'</div>';
-  h+='<div class="sec"><h3>Scheint gut verträglich</h3>'+(good.length?good.map(a=>row(a.v,TYPE[a.t],a.r,a.b,a.n,base,', Ø '+dec(a.dur/a.n)+' Min.')).join(''):'<p class="empty">Noch nichts eindeutig Unauffälliges.</p>')+'</div>';
+  h+='<div class="sec"><h3>'+(cr?'Danach häufiger cremig':'Verdächtige Lebensmittel')+'</h3>'+(sus.length?sus.map(a=>row(a.v,TYPE[a.t],a.r,a.b,a.n,base,!cr&&a.vb?', davon '+a.vb+'× sehr beschwerlich':'')).join(''):'<p class="empty">Noch keine Auffälligkeiten.</p>')+'</div>';
+  if(pr.length)h+='<div class="sec"><h3>Auffällige Kombinationen</h3><p class="hint">'+(cr?'Zusammen häufiger cremig als jeweils einzeln.':'Zusammen schlechter vertragen als jeweils einzeln.')+'</p>'+pr.map(p=>row(A.label[p.a].v+' + '+A.label[p.b2].v,'',p.r,p.b,p.n,base)).join('')+'</div>';
+  h+='<div class="sec"><h3>'+(cr?'Danach selten cremig':'Scheint gut verträglich')+'</h3>'+(good.length?good.map(a=>row(a.v,TYPE[a.t],a.r,a.b,a.n,base,', Ø '+dec(a.dur/a.n)+' Min.')).join(''):'<p class="empty">Noch nichts eindeutig Unauffälliges.</p>')+'</div>';
   h+='<p class="fine">Das sind statistische Hinweise, keine Diagnose. Ein Verdacht wird belastbarer, wenn du das Lebensmittel gezielt weglässt und wieder einführst. Bei anhaltenden Beschwerden lass das bitte ärztlich abklären.</p>';
   $('#ana').innerHTML=h;
 }
@@ -461,12 +514,13 @@ function addIng(){
   for(const p of inp.value.split(/[,;]/).map(norm).filter(Boolean))if(!F.ingredients.some(x=>low(x)===low(p)))F.ingredients.push(p);
   inp.value='';syncMeal();drawMeal();$('#m-i').focus();
 }
-function openStool(e){F=e?{...e,isNew:false}:{id:uid(),kind:'stool',ts:defTime(),duration:5,quality:1,note:'',isNew:true};drawStool()}
+function openStool(e){F=e?{...e,creamy:!!e.creamy,isNew:false}:{id:uid(),kind:'stool',ts:defTime(),duration:5,quality:1,creamy:false,note:'',isNew:true};drawStool()}
 function drawStool(){
   openSheet('<h2>'+(F.isNew?'Klogang eintragen':'Klogang bearbeiten')+'</h2>'+
   '<div class="two"><div><label class="f" for="s-d">Datum</label><input type="date" id="s-d" value="'+dkey(F.ts)+'"></div><div><label class="f" for="s-t">Uhrzeit</label><input type="time" id="s-t" value="'+hm(F.ts)+'"></div></div>'+
   '<label class="f" for="s-u">Dauer in Minuten</label><div class="stepper"><button class="ib" data-act="dur" data-v="-1" aria-label="Eine Minute weniger">−</button><input type="number" id="s-u" min="0" max="180" inputmode="numeric" value="'+(+F.duration||0)+'"><button class="ib" data-act="dur" data-v="1" aria-label="Eine Minute mehr">+</button></div>'+
   '<label class="f">Wie war es?</label><div class="qbtns">'+[1,2,3].map(q=>'<button class="qb '+Q[q].c+'" data-act="qual" data-q="'+q+'" aria-pressed="'+(F.quality===q)+'"><i style="background:currentColor"></i><span>'+Q[q].l+'</span></button>').join('')+'</div>'+
+  '<label class="f">Eigenschaften</label><div class="chips"><button class="tog" data-act="creamy" aria-pressed="'+!!F.creamy+'">Cremig</button></div>'+
   '<label class="f" for="s-no">Notiz</label><textarea id="s-no" placeholder="z. B. Blähungen, Krämpfe">'+esc(F.note)+'</textarea>'+
   '<div class="actions"><button class="btn stool" data-act="stool-save">Speichern</button><button class="btn ghost" data-act="close">Abbrechen</button>'+(F.isNew?'':'<button class="btn danger" data-act="ask-del">Löschen</button>')+'</div><div id="confirm"></div>');
 }
@@ -512,6 +566,10 @@ document.addEventListener('click',async ev=>{
   else if(a==='flag-add'){const v=norm($('#flagnew').value);if(v&&!S.settings.flags.some(f=>low(f)===low(v))){S.settings.flags=[...S.settings.flags,v];$('#flagnew').value='';saveSettings()}}
   else if(a==='flag-del'){S.settings.flags=S.settings.flags.filter((f,i)=>i!==+b.dataset.i);saveSettings()}
   else if(a==='save-minn'){S.settings.minN=Math.max(1,Math.min(20,parseInt($('#minN').value,10)||3));saveSettings()}
+  else if(a==='creamy'){F.creamy=!F.creamy;b.setAttribute('aria-pressed',String(F.creamy))}
+  else if(a==='qk'){QK=b.dataset.k;renderSearch()}
+  else if(a==='out'){S.settings.out=b.dataset.o;renderAna();saveSettings(true)}
+  else if(a==='theme'){const t=b.dataset.t==='dark'?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('bg_theme',t)}catch(e){}renderSettings()}
   else if(a==='backup')backup(true);
   else if(a==='backup-dl')backup(false);
   else if(a==='import-text'){const v=$('#importbox').value.trim();if(v){await importText(v);$('#importbox').value=''}}
@@ -521,9 +579,11 @@ document.addEventListener('keydown',ev=>{
   if(ev.key==='Enter'&&ev.target.id==='flagnew'){ev.preventDefault();$('[data-act=flag-add]').click()}
   if(ev.key==='Escape'&&!$('#sheet').hidden)closeSheet();
 });
+let qT;
 document.addEventListener('input',ev=>{
   if(ev.target.id==='m-n'&&F){F.name=norm(ev.target.value);suggest()}
   if(ev.target.id==='w-from'||ev.target.id==='w-to')onSlide(ev);
+  if(ev.target.id==='q'){clearTimeout(qT);qT=setTimeout(renderSearch,120)}
 });
 document.addEventListener('change',async ev=>{
   const t=ev.target;
@@ -538,10 +598,10 @@ document.addEventListener('change',async ev=>{
 $('#sheet').addEventListener('click',ev=>{if(ev.target.id==='sheet')closeSheet()});
 
 function route(){
-  const v=['kalender','auswertung','einstellungen'].includes(location.hash.slice(1))?location.hash.slice(1):'kalender';
-  for(const x of ['kalender','auswertung','einstellungen'])$('#v-'+x).hidden=x!==v;
+  const V=['kalender','auswertung','suche','einstellungen'],v=V.includes(location.hash.slice(1))?location.hash.slice(1):'kalender';
+  for(const x of V)$('#v-'+x).hidden=x!==v;
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
-  $('#fab').hidden=v!=='kalender';window.scrollTo(0,0);
+  $('#fab').hidden=v!=='kalender';window.scrollTo(0,0);if(v==='suche')renderSearch();
 }
 window.addEventListener('hashchange',route);
 route();syncSliders();render();init();
